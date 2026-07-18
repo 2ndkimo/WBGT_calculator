@@ -1,0 +1,36 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.uv-cache/
+
+# Local API credentials
+.env
+**/.env
+
+# ignore output in local data
+output/
+CODISdownload/
+Kriging/results
+Kriging/data
+skills/
+TaiwanVillageBoundary/
+Jade Mountain station data analyze/
+DEM_TaiwanPenghu/
+historical_weather/
+weather_station_list/
+weatherStationList/
+ordinaryKriging/
+Assessing 7-year heat-stress exposures and adaptation strategies for children using a real-time monitoring network in Taiwan.pdf
+Reconstructing Taiwan’s land cover changes between 1904 and 2015 from historical maps and satellite images.pdf
+analyze/
+tests/
+WBGT calculation result diagnostics 2016-2025/
+WBGT calculation result diagnostics/
+plans/
