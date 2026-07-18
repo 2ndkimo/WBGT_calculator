@@ -1,0 +1,165 @@
+# WBGT Calculator
+
+Estimate outdoor WBGT from hourly station weather CSV files using the
+Liljegren et al. (2008) model.
+
+The script reads hourly station files, resolves station latitude/longitude from
+the local station list, and writes hourly, daily, monthly, and manifest outputs.
+
+## Setup
+
+Use `uv` for the Python environment and dependencies:
+
+```powershell
+uv sync
+```
+
+Run commands through `uv run`:
+
+```powershell
+uv run python wbgt_calculator.py --help
+```
+
+## Station Metadata
+
+By default, the script uses the local station list:
+
+```text
+weather_station_list/data/weather_sta_list_2026-07-06.csv
+```
+
+The script no longer downloads the station list from the CWA website. The local
+CSV must include station ID and coordinates. The current file uses these
+columns:
+
+```text
+站號, 緯度, 經度
+```
+
+To use a different local metadata file:
+
+```powershell
+uv run python wbgt_calculator.py --station-metadata path\to\station_metadata.csv
+```
+
+## Input Layout
+
+The default input root is `data`. Each station should have its own folder, and
+hourly CSV files should be named like this:
+
+```text
+data/
+  466920/
+    466920_2024.csv
+    466920_2025.csv
+```
+
+The filename pattern is:
+
+```text
+<station_id>_<year>.csv
+```
+
+The hourly CSV index should be the timestamp column. Required weather fields:
+
+```text
+Tx, RH, GloblRad
+```
+
+Optional fields used when available:
+
+```text
+WS, Td, StnPres
+```
+
+Equivalent structured names are also supported, such as
+`AirTemperature.Instantaneousf`, `RelativeHumidity.Instantaneousf`,
+`WindSpeed.Meanf`, and `GlobalSolarRadiation.Accumulationf`.
+
+## Basic Usage
+
+Process all matching station/year CSV files:
+
+```powershell
+uv run python wbgt_calculator.py
+```
+
+Process a specific station:
+
+```powershell
+uv run python wbgt_calculator.py --station 466920
+```
+
+Process multiple stations:
+
+```powershell
+uv run python wbgt_calculator.py --station 466920 --station C0A520
+```
+
+Process a year range:
+
+```powershell
+uv run python wbgt_calculator.py --start-year 2020 --end-year 2025
+```
+
+Process only the first few files as a smoke test:
+
+```powershell
+uv run python wbgt_calculator.py --limit 5
+```
+
+Overwrite existing WBGT output files:
+
+```powershell
+uv run python wbgt_calculator.py --overwrite
+```
+
+Use a different input or output folder:
+
+```powershell
+uv run python wbgt_calculator.py --data-root historical_weather\data --output-root WBGT
+```
+
+If a station is missing from the metadata file, provide coordinates manually:
+
+```powershell
+uv run python wbgt_calculator.py --station TEST001 --latitude 25.03 --longitude 121.56
+```
+
+## Outputs
+
+The default output root is `WBGT`. For each processed station/year, the script
+writes:
+
+```text
+WBGT/
+  466920/
+    466920_2024_wbgt.csv
+    466920_2024_wbgt_daily.csv
+    466920_2024_wbgt_monthly.csv
+  wbgt_manifest.csv
+  station_metadata.csv
+```
+
+`wbgt_manifest.csv` records each processed file, status, output paths, and
+summary WBGT values.
+
+## Common Examples
+
+Run one station for one year and overwrite existing output:
+
+```powershell
+uv run python wbgt_calculator.py --station 466920 --start-year 2024 --end-year 2024 --overwrite
+```
+
+Run against the historical weather folder:
+
+```powershell
+uv run python wbgt_calculator.py --data-root historical_weather\data --output-root WBGT --overwrite
+```
+
+Check that the local station metadata can be read:
+
+```powershell
+uv run python -c "import argparse; from pathlib import Path; import wbgt_calculator as w; args=argparse.Namespace(latitude=None, longitude=None, station_metadata=str(w.DEFAULT_STATION_METADATA_PATH)); df=w.load_station_metadata(args, Path('data'), Path('WBGT')); print(len(df)); print(df[['station_id','latitude','longitude']].head())"
+```
