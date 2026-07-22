@@ -42,13 +42,28 @@ To use a different local metadata file:
 uv run python wbgt_calculator.py --station-metadata path\to\station_metadata.csv
 ```
 
+## CODIS Input Parser
+
+The downloaded CODIS files under `data/manned` are ZIP archives with coded
+fields and a descriptive preamble. Convert them before running the calculator:
+
+```powershell
+uv run python codis_parser.py
+uv run python wbgt_calculator.py
+```
+
+The parser converts CODIS fields `PS01`, `TX01`, `TD01`, `RH01`, `WD01`, and
+`GR01` to the calculator contract below. CODIS hour `24` becomes `00:00` on the
+following day. Use `--station 466920` (repeatable) to parse selected stations,
+or `--input-root`/`--output-root` to override the default locations.
+
 ## Input Layout
 
-The default input root is `data`. Each station should have its own folder, and
-hourly CSV files should be named like this:
+The default input root is `data/standardized`. Each station has its own folder,
+and hourly CSV files are named like this:
 
 ```text
-data/
+data/standardized/
   466920/
     466920_2024.csv
     466920_2025.csv
