@@ -71,6 +71,7 @@ SENTINEL_CUTOFF = -90.0
 
 DEFAULT_TZ_OFFSET_HOURS = 8
 PROJECT_ROOT = Path(__file__).resolve().parent
+DEFAULT_DATA_ROOT = PROJECT_ROOT / "data" / "standardized"
 DEFAULT_STATION_METADATA_PATH = PROJECT_ROOT / "weather_station_list" / "data" / "weather_sta_list_2026-07-06.csv"
 
 SIGMA = 5.670374419e-8
@@ -110,7 +111,15 @@ class StationCoordinate:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Estimate WBGT from hourly station CSV files.")
+<<<<<<< HEAD
+    parser.add_argument(
+        "--data-root",
+        default=str(DEFAULT_DATA_ROOT),
+        help=f"Root folder containing standardized station CSV files (default: {DEFAULT_DATA_ROOT}).",
+    )
+=======
     parser.add_argument("--data-root", default="data", help="Root folder that contains station CSV files.")
+>>>>>>> 08db9bb399d6d14037064df427da57f0cc2b8bb9
     parser.add_argument("--output-root", default="WBGT", help="Folder for WBGT outputs.")
     parser.add_argument(
         "--station-metadata",
@@ -832,6 +841,19 @@ def compute_wbgt(
     return out
 
 
+<<<<<<< HEAD
+def read_hourly_csv(path: Path) -> pd.DataFrame:
+    """Read an hourly CSV whose timestamp index may mix date and datetime text."""
+    df = pd.read_csv(path, index_col=0)
+    try:
+        df.index = pd.DatetimeIndex(pd.to_datetime(df.index, format="mixed"), name=df.index.name)
+    except ValueError as exc:
+        raise ValueError(f"Invalid timestamp in {path}: {exc}") from exc
+    return df.sort_index()
+
+
+=======
+>>>>>>> 08db9bb399d6d14037064df427da57f0cc2b8bb9
 def output_paths(output_root: Path, station_id: str, year: int) -> dict[str, Path]:
     station_dir = output_root / station_id
     station_dir.mkdir(parents=True, exist_ok=True)
@@ -891,9 +913,15 @@ def process_file(item: StationFile, args: argparse.Namespace) -> dict[str, objec
             "status": "skipped",
         }
 
+<<<<<<< HEAD
+    # Midnight is sometimes serialized as YYYY-MM-DD while other hours include
+    # HH:MM:SS, so pandas must parse the timestamp index as mixed ISO-like text.
+    df = read_hourly_csv(item.path)
+=======
     # Hourly inputs are indexed by timestamp in the source CSV.
     df = pd.read_csv(item.path, index_col=0, parse_dates=True)
     df = df.sort_index()
+>>>>>>> 08db9bb399d6d14037064df427da57f0cc2b8bb9
     latitude_deg, longitude_deg = resolve_station_coordinates(item.station_id, args.station_metadata_df, args, df)  # type: ignore[attr-defined]
     wbgt = compute_wbgt(df, item.station_id, latitude_deg, longitude_deg, args.timezone_offset_hours)
 

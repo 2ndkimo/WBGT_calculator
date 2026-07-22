@@ -8,4 +8,15 @@
 *.jpg binary
 *.tif binary
 *.sh text eol=lf
+=======
+* text=auto
+
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+*.png binary
+*.jpg binary
+*.tif binary
+*.sh text eol=lf
 *.bat text eol=crlf

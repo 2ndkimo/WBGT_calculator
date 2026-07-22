@@ -42,17 +42,25 @@ To use a different local metadata file:
 uv run python wbgt_calculator.py --station-metadata path\to\station_metadata.csv
 ```
 
+## CODIS Input Parser
+
+The downloaded CODIS files under `data/manned` are ZIP archives with coded
+fields and a descriptive preamble. Convert them before running the calculator:
+
+```powershell
+uv run python codis_parser.py
+uv run python wbgt_calculator.py
+```
+
+The parser converts CODIS fields `PS01`, `TX01`, `TD01`, `RH01`, `WD01`, and
+`GR01` to the calculator contract below. CODIS hour `24` becomes `00:00` on the
+following day. Use `--station 466920` (repeatable) to parse selected stations,
+or `--input-root`/`--output-root` to override the default locations.
+
 ## Input Layout
 
-The default input root is `data`. Each station should have its own folder, and
-hourly CSV files should be named like this:
-
-```text
-data/
-  466920/
-    466920_2024.csv
-    466920_2025.csv
-```
+The default input root is `data/standardized`. Each station has its own folder,
+and hourly CSV files are named like this:
 
 The filename pattern is:
 
@@ -71,10 +79,6 @@ Optional fields used when available:
 ```text
 WS, Td, StnPres
 ```
-
-Equivalent structured names are also supported, such as
-`AirTemperature.Instantaneousf`, `RelativeHumidity.Instantaneousf`,
-`WindSpeed.Meanf`, and `GlobalSolarRadiation.Accumulationf`.
 
 ## Basic Usage
 
@@ -131,16 +135,6 @@ uv run python wbgt_calculator.py --station TEST001 --latitude 25.03 --longitude 
 The default output root is `WBGT`. For each processed station/year, the script
 writes:
 
-```text
-WBGT/
-  466920/
-    466920_2024_wbgt.csv
-    466920_2024_wbgt_daily.csv
-    466920_2024_wbgt_monthly.csv
-  wbgt_manifest.csv
-  station_metadata.csv
-```
-
 `wbgt_manifest.csv` records each processed file, status, output paths, and
 summary WBGT values.
 
@@ -163,3 +157,11 @@ Check that the local station metadata can be read:
 ```powershell
 uv run python -c "import argparse; from pathlib import Path; import wbgt_calculator as w; args=argparse.Namespace(latitude=None, longitude=None, station_metadata=str(w.DEFAULT_STATION_METADATA_PATH)); df=w.load_station_metadata(args, Path('data'), Path('WBGT')); print(len(df)); print(df[['station_id','latitude','longitude']].head())"
 ```
+
+## Reference
+
+CODIS: https://codis.cwa.gov.tw/home
+
+historical_weather: https://github.com/Raingel/historical_weather
+
+
