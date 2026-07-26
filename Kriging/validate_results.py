@@ -1,4 +1,7 @@
-"""Validate the complete Kriging result set against the V1 acceptance contract."""
+"""Validate the complete Kriging result set against the V1 acceptance contract.
+A validation tool for automatically verify if the process of kriging finish or not.
+But not able to identify the reason the failure.
+"""
 
 from __future__ import annotations
 

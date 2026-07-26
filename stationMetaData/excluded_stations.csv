@@ -1,0 +1,9 @@
+﻿station_id,station_name,observed_station_name,station_name_en,source_dataset,city_county,location,longitude,latitude,elevation_m,elevation_group,latitude_zone,on_taiwan_main_island,research_eligible,exclusion_reason,first_data_year,last_data_year,years_available,archive_count,station_status,station_start_date,station_end_date,catalog_type,metadata_matched_id,original_station_id,new_station_id,notes,catalog_updated
+466950,彭佳嶼,彭佳嶼,,manned,基隆市,中正區彭佳嶼,122.079744,25.627975,101.7,hill_100-499m,subtropical,False,False,outside_taiwan_main_island,2001,2025,25,300,active,1936-05-01,,署屬有人站,466950,,,,
+467110,金門,金門,,manned,金門縣,金城鎮金水里西海路一段250號,118.289281,24.407306,47.9,lowland_<100m,subtropical,False,False,outside_taiwan_main_island,2004,2025,22,264,active,2004-01-16,,署屬有人站,467110,,,,
+467300,東吉島,東吉島,,manned,澎湖縣,望安鄉東吉村156號,119.66762,23.25727,43.0,lowland_<100m,tropical,False,False,outside_taiwan_main_island,2001,2025,25,300,active,1963-01-01,,署屬有人站,467300,,,,
+467350,澎湖,澎湖,,manned,澎湖縣,馬公市新興路2號,119.563094,23.565503,10.7,lowland_<100m,subtropical,False,False,outside_taiwan_main_island,2001,2025,25,300,active,1896-11-21,,署屬有人站,467350,,,,
+467620,蘭嶼,蘭嶼,,manned,臺東縣,蘭嶼鄉紅頭村2號,121.55843,22.0369,324.0,hill_100-499m,tropical,False,False,outside_taiwan_main_island,2001,2025,25,300,active,1941-11-01,,署屬有人站,467620,,,,
+467990,馬祖,馬祖,,manned,連江縣,南竿鄉四維村6鄰88號,119.923158,26.169467,97.8,lowland_<100m,subtropical,False,False,outside_taiwan_main_island,2004,2025,22,264,active,2004-01-01,,署屬有人站,467990,,,,
+C2W030,金門農試所,金門農試所,,agri,金門縣,金湖鎮后壟31號(金門農試所),118.451786,24.448431,24.0,lowland_<100m,subtropical,False,False,outside_taiwan_main_island,2025,2025,1,10,active,2025-03-07,,農業站,C2W030,A0W030,,原合作站(A0W030)，於2025/03/07完成儀器汰換，轉為農業站(C2W030)。,
+C2W230,畜試所澎湖,畜試所澎湖,,agri,澎湖縣,西嶼鄉竹灣村235號,119.513206,23.628342,35.0,lowland_<100m,subtropical,False,False,outside_taiwan_main_island,2023,2025,3,25,active,2024-01-08,,農業站,C2W230,,,,

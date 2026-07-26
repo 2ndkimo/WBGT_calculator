@@ -1,7 +1,11 @@
-"""Derive Taiwan's main-island polygon from Natural Earth 10m land GeoJSON.
+"""
+Derive Taiwan's main-island polygon from Natural Earth 10m land GeoJSON.
 
 This is a maintainer utility.  The runtime pipeline uses the checked derived
 GeoJSON committed under ``Kriging/data`` and never downloads boundary data.
+
+
+Will use the official source Taiwan boundary, expected to deprecated.
 """
 
 from __future__ import annotations
