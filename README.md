@@ -14,10 +14,10 @@ Use `uv` for the Python environment and dependencies:
 uv sync
 ```
 
-Run commands through `uv run`:
+Run the Liljegren outdoor calculator through `uv run`:
 
 ```powershell
-uv run python wbgt_calculator.py --help
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --help
 ```
 
 ## Station Metadata
@@ -39,7 +39,7 @@ columns:
 To use a different local metadata file:
 
 ```powershell
-uv run python wbgt_calculator.py --station-metadata path\to\station_metadata.csv
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --station-metadata path\to\station_metadata.csv
 ```
 
 ## CODIS Input Parser
@@ -49,7 +49,7 @@ fields and a descriptive preamble. Convert them before running the calculator:
 
 ```powershell
 uv run python codis_parser.py
-uv run python wbgt_calculator.py
+uv run python calcultor/Lijegren2008/wbgt_calculator.py
 ```
 
 The parser converts CODIS fields `PS01`, `TX01`, `TD01`, `RH01`, `WD01`, and
@@ -85,49 +85,49 @@ WS, Td, StnPres
 Process all matching station/year CSV files:
 
 ```powershell
-uv run python wbgt_calculator.py
+uv run python calcultor/Lijegren2008/wbgt_calculator.py
 ```
 
 Process a specific station:
 
 ```powershell
-uv run python wbgt_calculator.py --station 466920
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --station 466920
 ```
 
 Process multiple stations:
 
 ```powershell
-uv run python wbgt_calculator.py --station 466920 --station C0A520
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --station 466920 --station C0A520
 ```
 
 Process a year range:
 
 ```powershell
-uv run python wbgt_calculator.py --start-year 2020 --end-year 2025
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --start-year 2020 --end-year 2025
 ```
 
 Process only the first few files as a smoke test:
 
 ```powershell
-uv run python wbgt_calculator.py --limit 5
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --limit 5
 ```
 
 Overwrite existing WBGT output files:
 
 ```powershell
-uv run python wbgt_calculator.py --overwrite
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --overwrite
 ```
 
 Use a different input or output folder:
 
 ```powershell
-uv run python wbgt_calculator.py --data-root historical_weather\data --output-root WBGT
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --data-root historical_weather\data --output-root WBGT
 ```
 
 If a station is missing from the metadata file, provide coordinates manually:
 
 ```powershell
-uv run python wbgt_calculator.py --station TEST001 --latitude 25.03 --longitude 121.56
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --station TEST001 --latitude 25.03 --longitude 121.56
 ```
 
 ## Outputs
@@ -143,25 +143,38 @@ summary WBGT values.
 Run one station for one year and overwrite existing output:
 
 ```powershell
-uv run python wbgt_calculator.py --station 466920 --start-year 2024 --end-year 2024 --overwrite
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --station 466920 --start-year 2024 --end-year 2024 --overwrite
 ```
 
 Run against the historical weather folder:
 
 ```powershell
-uv run python wbgt_calculator.py --data-root historical_weather\data --output-root WBGT --overwrite
+uv run python calcultor/Lijegren2008/wbgt_calculator.py --data-root historical_weather\data --output-root WBGT --overwrite
 ```
 
 Check that the local station metadata can be read:
 
 ```powershell
-uv run python -c "import argparse; from pathlib import Path; import wbgt_calculator as w; args=argparse.Namespace(latitude=None, longitude=None, station_metadata=str(w.DEFAULT_STATION_METADATA_PATH)); df=w.load_station_metadata(args, Path('data'), Path('WBGT')); print(len(df)); print(df[['station_id','latitude','longitude']].head())"
+uv run python -c "import argparse; from pathlib import Path; from calcultor.Lijegren2008 import wbgt_calculator as w; args=argparse.Namespace(latitude=None, longitude=None, station_metadata=str(w.DEFAULT_STATION_METADATA_PATH)); df=w.load_station_metadata(args, Path('data'), Path('WBGT')); print(len(df)); print(df[['station_id','latitude','longitude']].head())"
 ```
+
+## Stull 2011 shaded WBGT
+
+The Stull calculator takes dry-bulb temperature in degrees Celsius and relative
+humidity in percent:
+
+```powershell
+uv run python calcultor/stull2011/stull2011_wbgt_calculator.py 30 70
+```
+
+It prints the Stull (2011) wet-bulb estimate and shaded/indoor WBGT. Stull's
+paper does not calculate globe temperature, so this is not a sun-exposed
+outdoor WBGT model. Inputs are restricted to the paper's stated fit domain:
+`-20` to `50` °C, `5` to `99` percent RH, at standard sea-level pressure.
 
 ## Reference
 
 CODIS: https://codis.cwa.gov.tw/home
 
 historical_weather: https://github.com/Raingel/historical_weather
-
 

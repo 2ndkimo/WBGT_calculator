@@ -1,4 +1,8 @@
-"""Build Taiwan WBGT elevation-regression Kriging climatologies."""
+"""
+Build Taiwan WBGT elevation-regression Kriging climatologies.
+Currently, the script only process monthly data. 
+Expected to changed in the future.
+"""
 
 from __future__ import annotations
 
@@ -31,6 +35,7 @@ from scipy.ndimage import distance_transform_edt
 NODATA = -9999.0
 STATION_COAST_TOLERANCE_M = 5000.0
 VARIOGRAM_MODELS = ("spherical", "exponential", "gaussian")
+# hard coded station list, need to fix
 EXPECTED_MAIN_ISLAND_STATIONS = frozenset(
     {
         "466900", "466910", "466920", "466930", "466940", "466990",
@@ -38,6 +43,7 @@ EXPECTED_MAIN_ISLAND_STATIONS = frozenset(
         "467540", "467550", "467590", "467610", "467650", "467660",
     }
 )
+# hard coded station list, need to fix
 EXPECTED_OFFSHORE_STATIONS = frozenset({"467300", "467350", "467620"})
 SOURCE_STATIONS = EXPECTED_MAIN_ISLAND_STATIONS | EXPECTED_OFFSHORE_STATIONS
 FILENAME_RE = re.compile(r"^(?P<station>[A-Za-z0-9]+)_(?P<year>\d{4})_wbgt_monthly\.csv$")

@@ -48,6 +48,19 @@ Run the tests with:
 uv run python -m unittest discover -s Kriging/tests -v
 ```
 
+To run the leakage-free one-station, ten-year timing and accuracy benchmark:
+
+```powershell
+uv run python Kriging/loocv_station_benchmark.py `
+  --station 466920 `
+  --start-year 2016 `
+  --end-year 2025
+```
+
+The benchmark writes detailed target predictions, inner-LOOCV candidate
+results, and a JSON summary to `Kriging/loocv_benchmark/`. See its generated
+`REPORT.md` for the measured Taipei result and the 200-station/25-year estimate.
+
 After a complete run, repeat the artifact-level acceptance checks with:
 
 ```powershell

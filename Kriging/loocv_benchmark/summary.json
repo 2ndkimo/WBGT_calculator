@@ -1,0 +1,54 @@
+{
+  "method": "nested leave-one-station-out elevation-regression Kriging",
+  "target_station_id": "466920",
+  "period": "2016-2025",
+  "years": 10,
+  "cases": 240,
+  "metrics": [
+    "mean",
+    "peak"
+  ],
+  "candidate_variograms": [
+    "spherical",
+    "exponential",
+    "gaussian"
+  ],
+  "training_station_count_min": 16,
+  "training_station_count_max": 17,
+  "successful_target_predictions": 240,
+  "overall_accuracy": {
+    "rmse_c": 1.6637952672662835,
+    "mae_c": 1.0805823191921595,
+    "bias_c": -0.9212704606634607
+  },
+  "accuracy_by_metric": {
+    "mean": {
+      "rmse_c": 0.7020546880767474,
+      "mae_c": 0.4220860534264163,
+      "bias_c": -0.1848750777532543
+    },
+    "peak": {
+      "rmse_c": 2.2457846285218066,
+      "mae_c": 1.7390785849579027,
+      "bias_c": -1.6576658435736673
+    }
+  },
+  "timing_seconds": {
+    "wall_total": 162.5627452890003,
+    "inner_loocv_total": 157.77099538900075,
+    "kriging_fit_predict_total": 3.1035683509908267,
+    "mean_per_case": 0.6773447720375013
+  },
+  "linear_scale_estimate": {
+    "target_stations": 200,
+    "target_years": 25,
+    "station_year_factor": 500.0,
+    "estimated_seconds": 81281.37264450015,
+    "assumption": "Independent station-year workloads with the same 12 months, two metrics, candidate models, training-station count, hardware, and no parallel speedup.",
+    "excludes": "Raster-grid generation and I/O; scaling training stations changes Kriging complexity."
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  }
+}

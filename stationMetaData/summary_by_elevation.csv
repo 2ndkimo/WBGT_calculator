@@ -1,0 +1,6 @@
+﻿elevation_group,station_count,median_elevation_m,min_elevation_m,max_elevation_m
+alpine_>=2000m,6,2201.5,2032.0,3844.8
+high_1000-1999m,24,1137.5,1000.0,1999.0
+hill_100-499m,56,210.5,100.0,470.0
+lowland_<100m,99,24.0,1.0,97.0
+mid_500-999m,23,724.0,502.0,987.0
